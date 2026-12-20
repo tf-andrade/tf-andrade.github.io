@@ -249,10 +249,12 @@
   <!-- Footer -->
   <footer>
     <div class="wrap">
-      <span class="foot-text">© 2026 Tiago Andrade</span>
+      <span class="foot-text">© <span id="year">2026</span> Tiago Andrade</span>
       <span class="foot-text dim">Rio de Janeiro, Brazil</span>
     </div>
   </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
 </body>
 </html>
