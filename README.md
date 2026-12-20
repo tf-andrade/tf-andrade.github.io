@@ -6,20 +6,23 @@ Site pessoal de **Tiago Andrade**, publicado via [GitHub Pages](https://pages.gi
 
 ## Sobre
 
-Página única (single-page), HTML estático e leve (~16 KB), sem build e sem
-framework. Todo o conteúdo, estilo e estrutura ficam em um só arquivo:
-[`index.html`](index.html), com o CSS embutido no `<style>` do `<head>` e o
-conteúdo já renderizado no HTML (nada montado por JavaScript).
+Site estático e leve, sem build e sem framework — o conteúdo já vem renderizado
+no HTML (nada montado por JavaScript). O estilo é compartilhado em
+[`style.css`](style.css); cada página só traz seu próprio conteúdo.
 
 A única dependência externa é a tipografia, via Google Fonts (Newsreader,
 IBM Plex Sans e IBM Plex Mono).
 
-Seções: Hero · About · Experience · Writing & Talks · Contact.
+Páginas:
+
+- [`index.html`](index.html) — Hero · About · Experience · Writing & Talks · Contact
+- [`races.html`](races.html) — destaques de provas de triathlon e corrida
+  (recordes, IRONMAN 70.3, melhores colocações)
 
 ## Como atualizar
 
-O repositório é a fonte da verdade. Para alterar o site, edite o `index.html`
-e publique:
+O repositório é a fonte da verdade. Para alterar o site, edite o HTML da página
+(ou o `style.css`) e publique:
 
 ```bash
 git add -A
@@ -40,7 +43,9 @@ Em cerca de 1 minuto o GitHub Pages refaz o build e a mudança vai ao ar.
 
 ```
 .
-├── index.html   # o site inteiro (HTML + CSS)
+├── index.html   # página principal
+├── races.html   # página de provas (destaques)
+├── style.css    # estilos compartilhados pelas páginas
 ├── README.md    # este arquivo
 └── CLAUDE.md    # instruções para o Claude Code
 ```

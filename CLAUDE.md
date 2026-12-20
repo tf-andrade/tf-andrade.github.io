@@ -5,14 +5,17 @@ Instruções para o Claude Code ao trabalhar neste repositório.
 ## O que é este projeto
 
 Site pessoal de Tiago Andrade, hospedado no GitHub Pages em
-https://tf-andrade.github.io/. É uma única página estática, **sem build, sem
-dependências e sem framework**.
+https://tf-andrade.github.io/. Site estático de poucas páginas, **sem build, sem
+framework e sem JavaScript**.
 
 ## Arquitetura
 
-- Tudo vive em `index.html`: o HTML e o CSS (embutido em `<style>` no `<head>`).
-  Não há arquivos JS, nem pasta de assets, nem package.json. O conteúdo já vem
-  renderizado no HTML (nada é montado por JavaScript).
+- Páginas HTML na raiz: `index.html` (principal) e `races.html` (destaques de
+  provas de triathlon/corrida). O CSS é compartilhado em `style.css`, linkado no
+  `<head>` de cada página — edite o estilo lá, não inline. Não há JS, pasta de
+  assets nem package.json. O conteúdo já vem renderizado no HTML.
+- Nav: a marca leva à home; em `races.html` os links do menu apontam para
+  `index.html#secao`, e o link ativo recebe a classe `.active`.
 - Tema claro. O design usa variáveis CSS definidas em `:root`. Reaproveite essas
   variáveis (`--accent` é a cor de destaque terracota `#b1502f`; além de `--bg`,
   `--ink`, `--body`, `--muted`, `--line`, etc.) em vez de cores fixas.
@@ -28,15 +31,23 @@ dependências e sem framework**.
 
 ## Convenções
 
-- Mantenha tudo em um único arquivo `index.html` a menos que o usuário peça
-  explicitamente para separar CSS/JS.
-- Ao adicionar conteúdo, siga o padrão das seções existentes (classes como
-  `.exp-item`, `.row` para itens de writing/talks, `.contact-row`).
-- Velocidade e peso são prioridade do usuário: mantenha o HTML enxuto (hoje
-  ~16 KB) e **não introduza React, frameworks ou bundlers**. Evite novas
-  dependências externas (CDNs etc.) sem alinhar antes.
+- CSS compartilhado vai em `style.css`; cada página traz só seu conteúdo. Não
+  volte a embutir `<style>` nas páginas sem o usuário pedir.
+- Ao adicionar conteúdo, siga o padrão das seções/classes existentes
+  (`.section-grid`, `.eyebrow`, `.exp-item`, `.row`, `.contact-row`, e na página
+  de provas `.pb` / `.race-item`).
+- Velocidade e peso são prioridade do usuário: mantenha o HTML enxuto e **não
+  introduza React, frameworks ou bundlers**. Evite novas dependências externas
+  (CDNs etc.) sem alinhar antes.
 - Texto da interface está em inglês; comentários e PR/commits podem ser em
   português (o usuário é brasileiro).
+
+## Dados da página de provas
+
+O conteúdo de `races.html` foi curado a partir da planilha do Claude "Provas de
+Andrade — base e ranking" (aba `Ranking`), que é a base completa das provas. A
+página mostra só destaques traduzidos para inglês; a planilha tem muito mais
+(todas as categorias e parciais). Para atualizar as provas, a fonte é a planilha.
 
 ## Como publicar
 
@@ -53,5 +64,6 @@ O Pages refaz o build em ~1 minuto. Não há etapa de build manual.
 
 ## Verificação
 
-Para conferir uma alteração antes de publicar, basta abrir o `index.html` no
-navegador localmente — não há servidor nem processo de build.
+Para conferir uma alteração antes de publicar, sirva a pasta localmente (ex.:
+`python3 -m http.server`) e abra a página — assim o `style.css` compartilhado
+carrega. Não há processo de build.
