@@ -5,15 +5,17 @@ Instruções para o Claude Code ao trabalhar neste repositório.
 ## O que é este projeto
 
 Site pessoal de Tiago Andrade, hospedado no GitHub Pages em
-https://tf-andrade.github.io/. Site estático de poucas páginas, **sem build, sem
-framework e sem JavaScript**.
+https://tf-andrade.github.io/. Site estático de poucas páginas, **sem build e sem
+framework**. Essencialmente sem JavaScript — a única exceção é um mini-script
+inline que preenche o ano do rodapé (`#year`) com o ano corrente.
 
 ## Arquitetura
 
 - Páginas HTML na raiz: `index.html` (principal) e `races.html` (destaques de
   provas de triathlon/corrida). O CSS é compartilhado em `style.css`, linkado no
-  `<head>` de cada página — edite o estilo lá, não inline. Não há JS, pasta de
-  assets nem package.json. O conteúdo já vem renderizado no HTML.
+  `<head>` de cada página — edite o estilo lá, não inline. Não há pasta de
+  assets nem package.json. O conteúdo já vem renderizado no HTML (o único JS é o
+  mini-script do ano no rodapé).
 - Nav: a marca leva à home; em `races.html` os links do menu apontam para
   `index.html#secao`, e o link ativo recebe a classe `.active`.
 - Tema claro. O design usa variáveis CSS definidas em `:root`. Reaproveite essas
